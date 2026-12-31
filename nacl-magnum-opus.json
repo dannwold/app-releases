@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 17,
-  "versionName": "0.5.2",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.5.2/NACL-Magnum-Opus.apk",
-  "sha256": "71663da7d20b7972c38557fd7e21426c76624bc25b9103be14cf84e7205aa47c",
-  "notes": "- Why: Dan found the Shell map button invisible in\n  portrait \u2014 the bottom button row (Debug log / Version\n  ingredients / Bluetooth map / Wi-Fi map / Shell map /\n  Check for updates) overflowed the narrow width and only\n  appeared in landscape. Same overflow risk in every\n  example-chip row.\n- All chip/button rows in the console and debug screens\n  are FlowRow now: they wrap to the next line at narrow\n  width instead of running off-screen. Every map is\n  reachable in portrait; no horizontal scrolling needed\n  to discover a button.\n- Shell 2000 field-proven on Dan's SM-S721U: status uid\n  2000 granted, dumpsys_wifi exit 0. Docs updated.\n- versionCode 17."
+  "versionCode": 18,
+  "versionName": "0.6.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.6.0/NACL-Magnum-Opus.apk",
+  "sha256": "4086ef7046ab637a2c7c19ef732d6173e33c70dce3f58bc937255cc12a57347a",
+  "notes": "- Why: Dan's order \u2014 sensors then NFC. Fourth library,\n  same method: every user-accessible Android sensor\n  function via C and scripts, restricted surface labelled\n  with evidence. Sensors ships in its original registry\n  slot (module id 3); no ids moved. NFC next, not in this\n  release.\n- New sensors module (libnacl_sensors.so):\n  nacl.sensors.state/types/list/defaultSensor/\n  dynamicList/register/unregister/streams/readOnce/\n  trigger/cancelTrigger/watchDynamic/unwatchDynamic/\n  flush/directCreate/directConfigure/directRead/\n  directClose/math + own event queue (onEvent/pump/\n  waitEvent/events/clearEvents). Enumerate carries full\n  metadata (name/vendor/version/type/stringType/\n  resolution/power/maxRange/min+maxDelay/FIFO/wake-up/\n  dynamic/reporting mode/direct-channel/id).\n- Generic by type id: named keys for all 43 platform\n  types (accel/gyro/magnetometer + uncalibrated/limited,\n  gravity, linear, rotation/game/geomagnetic vectors,\n\u2026"
 }
