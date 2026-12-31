@@ -1,0 +1,8 @@
+{
+  "app": "chemodpc",
+  "versionCode": 1,
+  "versionName": "0.1.0",
+  "apkUrl": "https://raw.githubusercontent.com/dannwold/app-releases/main/ChemoDPC.apk",
+  "sha256": "8ed22ad6a480221697295c2556091e9395d6c1c8da95a2280b4dd094af3959ca",
+  "notes": "ChemoDPC 0.1.0: own DPC, host-mode provisioning QR, full flag builder, policy probe"
+}
