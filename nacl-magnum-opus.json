@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 24,
-  "versionName": "0.10.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.10.0/NACL-Magnum-Opus.apk",
-  "sha256": "d79279cf78a9be62de6674d38155e83af017f001c6b086a0f8422c4db8bad4a8",
-  "notes": "- Why: Dan \u2014 every RESTRICTED verdict researched and\n  fixed unless truly blocked. Full audit with proof:\n  docs/research/restricted-audit.md.\n- Wi-Fi scan busy wedge FIXED: oversized scan_results\n  event (>16 KiB at 39 APs) was rejected before clearing\n  the scanning state, so every later scan failed BUSY.\n  Ingest clears first + summarises, host emits count-only\n  when full list won't fit, stale scan state resets,\n  engine scan() joins an in-flight scan.\n- NFC foreground FAILs FIXED: bridge is now an\n  application singleton (Activity recreation mid-run left\n  scripts on a bridge with no Activity); Activity-bound\n  NFC ops wait up to 5s for re-attach.\n- Observe mode FIXED ordering: sets HCE preferred first,\n  then observe mode (platform rule), instead of refusing.\n- Sampling >200 Hz FIXED: HIGH_SAMPLING_RATE_SENSORS\n  declared (normal level); test-all measures real rate.\n- Shell allowlist 27 -> 33: nfc_set_enabled (cmd nfc\n  enable-nfc/disable-nfc, AOSP non-privileged \u2014 silent\n\u2026"
+  "versionCode": 25,
+  "versionName": "0.11.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.11.0/NACL-Magnum-Opus.apk",
+  "sha256": "de977551484ecfeca951ec164a14745550bb464a5d0a7ae1f00c706c5ce173c7",
+  "notes": "- **Telephony library** (`libnacl_telephony.so`, registry id 9,\n  `nacl.telephony.*`, 45 ops): subscriptions, defaults, SIM\n  state, operator + MCC/MNC, network/data/call state, service\n  state, signal strength per RAT, display info, cell info\n  (GSM/LTE/NR/WCDMA/TD-SCDMA), own number, identifiers with\n  per-field restricted proof, voicemail, carrier config,\n  carrier privileges, IMS/RCS registration, eSIM state +\n  profile ops, SMS state/divide/send/inbox/receive-watch,\n  dial/call/end-call/emergency, USSD, network scan, callback\n  watch, satellite/NTN state, roles, number utils, ICC\n  channel, restricted probes. Why: next library in the\n  approved order. Safe default: send/call/USSD/eSIM-write/\n  scan/ICC need `{confirm:true}`; test-all keeps them\n  SKIPPED. Call-forwarding USSD codes are refused with a\n  dialer route (Android 17 QPR2 anti-fraud block). IMEI/\n  ICCID/IMSI wall (READ_PRIVILEGED_PHONE_STATE) labelled\n  with proof, never fake data; numbers/bodies never logged.\n\u2026"
 }
