@@ -1,0 +1,8 @@
+{
+  "app": "chemoezspot",
+  "versionCode": 5,
+  "versionName": "1.4",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v1.4/ChemoEZSpot.apk",
+  "sha256": "1bb41407026ee915fec5f14a5064abdff5f791c98c9edc1a949bb6bb534f7757",
+  "notes": "Re-trigger first signed publish after RELEASES_TOKEN added"
+}
