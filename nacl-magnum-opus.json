@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 9,
-  "versionName": "0.3.4",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.3.4/NACL-Magnum-Opus.apk",
-  "sha256": "1b3b01541ad4fc30cd50e39c8a843d30b0e9303841623bfe742a3b0a897a7f7c",
-  "notes": "- Why: Dan's 0.3.3 bundle. Connect+discover worked first time\n  (connected ~0.8 s, 9 services), but snippets never disconnect,\n  so every subsequent connect() to the same still-connected\n  device failed immediately with a bare \"NaclResult -8\" and\n  Battery/Notify snippets all died on it.\n- Connect idempotent: already-connected MAC returns success and\n  emits a connected event marked reused; connecting MAC joins\n  the in-flight attempt. Disconnect snippet added to map.\n- Errors plain language: engine maps every NaclResult to words\n  (\"busy (operation already in progress)\"), never bare codes.\n  Regression test asserts no \"NaclResult\" reaches the user.\n- Op retries silent until final failure (error event only when\n  resolved), pending retry cancelled on disconnect, queue pump\n  refuses when disconnected/cancelled \u2014 no retry spam after a\n  script ends.\n- RSSI >= 0 (incl. Android 127 sentinel) normalized to -127 in\n  scan events, seen-devices, and the native ingest sink.\n- versionCode 9."
+  "versionCode": 10,
+  "versionName": "0.3.5",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.3.5/NACL-Magnum-Opus.apk",
+  "sha256": "79613e3c6e14d45d0a7e7942f1cfd7bbca9874e57cdd983d3918131600271d91",
+  "notes": "- Why: Dan's 0.3.4 bundle. Idempotent connect, discover (9\n  services, 180f/2a19 present, properties 18, CCCD present),\n  plain errors, scan/advertise all proven. But read 180f/2a19\n  and subscribe consistently failed \"operation could not start\n  (characteristic missing or stack busy)\". Diagnosis from the\n  log timeline: the FIRST read started and never got a callback\n  (8 s timeout, status -2); the queue then retried it in place\n  and every retry \u2014 and every later read/subscribe on that\n  connection \u2014 returned false because Android still held the\n  original operation. Short-UUID expansion was innocent (180f ->\n  0000180f-... shared by read and services paths; now one\n  policy function with unit tests proving it).\n- Timeout = wedged stack: a timed-out op is never retried on\n  the same connection. The session disconnects + closes to\n  reset the stack, queued ops fail with events, and the error\n  says reconnect to retry (a device that never answers often\n\u2026"
 }
