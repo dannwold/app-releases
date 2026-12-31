@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 19,
-  "versionName": "0.6.1",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.6.1/NACL-Magnum-Opus.apk",
-  "sha256": "01e2959614cd8fa35c262149e57080ab6e9885e5d4503bf65bd84312cc58ba55",
-  "notes": "- Why: Dan \u2014 \"Add a button to each shell that iterate\n  through everything testing it and logging the\n  results\", then \"All\" to the follow-ups (verdict\n  dashboard, regression diff, soak, auto-bundle,\n  device profile).\n- \ud83d\udd14 Test-all button on every library map (Bluetooth,\n  Wi-Fi, Shell 2000, Sensors): iterates every function,\n  logs PASS/FAIL/RESTRICTED/SKIPPED with timing + plain\n  reason, live print, summary tally. Safe by default \u2014\n  destructive/disruptive ops SKIPPED unless OPT_IN is\n  flipped in the loaded script; known walls (HCI snoop,\n  shell softap, factory MAC) recorded honestly.\n- Soak \u00d75: mixed verdicts flag FLAKY, timing drift\n  reported per op.\n- Verdict dashboard: map entries coloured green/red/\n  orange/amber/grey from the latest run; header flags\n  newly broken ops vs the previous run (regression diff\n  across runs/versions).\n- Auto-bundle: FAIL/FLAKY runs capture a logcat +\n  dumpsys slice via the shell broker when authorised;\n\u2026"
+  "versionCode": 20,
+  "versionName": "0.7.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.7.0/NACL-Magnum-Opus.apk",
+  "sha256": "3527a6f3ffa4ff63f5c659a92a572c6ac343554e6853027ca0e38cceff108f33",
+  "notes": "- Why: Dan's order \u2014 sensors then NFC. Fifth library,\n  same method: every user-accessible Android NFC\n  function via C and scripts, restricted surface\n  labelled with evidence. No NFC slot existed in the\n  registry, so NFC is appended (module id 8); no ids\n  moved. (0.6.1 test-all shipped in between; NFC\n  plugs into it.)\n- New NFC module (libnacl_nfc.so): nacl.nfc.state/\n  requestEnable/readerEnable/readerDisable/\n  foregroundDispatch/tag/tagIgnore/techInfo/connect/\n  close/transceive/ndefRead/ndefWrite/ndefMakeReadOnly/\n  format/ndefBuild/ndefParse/mifareClassic/\n  mifareUltralight/hceState/hceRegisterAids/\n  hceRemoveAids/hceSetPreferred/hceConfigure/\n  omapiReaders/omapiOpen/omapiTransmit/omapiClose/\n  observeMode/discoveryTechnology + own event queue\n  (onEvent/pump/waitEvent/events/clearEvents).\n- Adapter caps: enabled, secure NFC, reader option,\n  observe mode, antenna count/positions (API 34+).\n  Reader mode with flags + presence-check delay +\n\u2026"
 }
