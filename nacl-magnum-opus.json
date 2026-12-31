@@ -3,6 +3,6 @@
   "versionCode": 7,
   "versionName": "0.3.2",
   "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.3.2/NACL-Magnum-Opus.apk",
-  "sha256": "9588bb9bba1f9e1a5c06cc5f37c59c03aaf4cb836594393457026525e681975a",
+  "sha256": "0cef4cb620b24fb13601308d8269294b5304b48a6bd25c1349d665cdcc98b693",
   "notes": "- Why: dogfooding NACL as ChemoEZSpot's BLE library found two\n  gaps a script-only test app never hit. Fixed in NACL itself,\n  not worked around in the app \u2014 that is the point of dogfooding.\n- Scan events now carry `serviceData` (service UUID -> payload\n  hex; Eddystone / Exposure Notification style classification\n  lives there) and `serviceSolicitationUuids` (which GATT\n  services a peripheral solicits; API 29+, present-but-empty\n  below so consumers never branch on absence). Appearance is\n  deliberately not a field: it is derivable from `rawHex`.\n- Kotlin host API: `NaclBridge.execNamed(op, ...)` returns\n  code + json and `NaclBridge.pollEvent(timeoutMs)` returns\n  one event JSON or null on timeout, over new JNI\n  `nativeExecNamed` / `nativePollEvent`. Until now the C API's\n  `nacl_bt_exec_named` / `nacl_bt_poll_event` were reachable\n  only from plug-in script text, so a host app embedding NACL\n  as a library had to eval scripts to scan or connect. Same op\n\u2026"
 }
