@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 11,
-  "versionName": "0.4.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.4.0/NACL-Magnum-Opus.apk",
-  "sha256": "67a0503dea32e1a5913939e1f13d4907e0d22afb22d7e1570281aacffe41a093",
-  "notes": "- Why: Dan approved the full suggestion list; Wi-Fi was next on\n  the roadmap after Bluetooth, same method \u2014 every function a\n  normal user app can call, via C, per library, restricted\n  surface labelled with evidence, never faked.\n- New native module libnacl_wifi.so (registry soname wired,\n  CMake target in lockstep): validation, AP dedupe store,\n  channel/band math, bounded async event queue \u2014 the Bluetooth\n  seam reused deliberately. 38 ops: state, capabilities,\n  consent-panel enable, connection/DHCP/network/configured\n  queries, scan (blocking + async; throttling resolves as\n  scan_failed with cached results, never a hang), network\n  watch/request (WifiNetworkSpecifier, user approval)/\n  release/bind, suggestions add/remove with plain-word status,\n  credential-save dialog, local-only hotspot, Wi-Fi Direct\n  (discover/peers/connect/group/DNS-SD services), 802.11mc RTT\n  ranging, multicast/Wi-Fi locks, signal level, TDLS,\n  Easy Connect URI intent, P2P device info.\n\u2026"
+  "versionCode": 13,
+  "versionName": "0.4.2",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.4.2/NACL-Magnum-Opus.apk",
+  "sha256": "584a7af6ba585cb773ae59ebc7bec126c3d2abb6bb296e54ea6373ea6e206007",
+  "notes": "- Why: Dan asked for \"a script that puts it through the\n  ringer\" and why the console says Running then populates.\n  Answer: eval blocks by design (sequential plug-in model;\n  scan/pump/waitEvent block the script thread, never UI),\n  so the result only existed at the end.\n- Live streaming output: print() / console.log() in scripts\n  emit immediately; async events (except scan adverts)\n  echo as dispatched. Host shows both live in the output\n  pane (bounded) and in the debug bundle (script-out tag).\n  Design documented in docs/PLUGINS.md.\n- Ringer: built-in stress script (console chip + Bluetooth\n  map entry + examples/ringer.js, same text) cycling\n  scan/connect/discover/read/subscribe/advertise/\n  async-scan/disconnect for ROUNDS rounds (editable),\n  per-op timing, pass/fail tally, live print, summary\n  report object. Timeout-resets count as data; teardown\n  idempotent; never wedges.\n- Tests: test_engine print/console regression.\n- versionCode 13."
 }
