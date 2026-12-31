@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 8,
-  "versionName": "0.3.3",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.3.3/NACL-Magnum-Opus.apk",
-  "sha256": "a9ce4dc2e20e8338f762287fc93b30897bdbbbc042b4fd4a7201b5a122af06a9",
-  "notes": "- Why: Dan's 0.3.1 debug bundle showed two library flaws.\n  (1) Second run of any snippet declaring `const found` died\n  with \"SyntaxError: redeclaration\" \u2014 global-scope eval left\n  const/let in QuickJS's persistent global lexical environment.\n  (2) Connect sat silent: 15 s/attempt timeout x3 retries meant\n  up to ~46 s with no event, snippet waited 10 s, session stuck\n  \"connecting\", cache refresh only after the script gave up.\n- Engine: every eval runs through a compiled\n  `(src) => eval(src)` wrapper, so each script gets its own\n  lexical scope (const/let/var/function per-run, re-runnable\n  indefinitely). Completion value unchanged; `globalThis`\n  globals and `nacl.*` persist; onEvent closures keep their\n  captured environment. Regression test evals the same const\n  snippet three times.\n- Connect: `connecting` event per attempt (attempt, maxAttempts,\n  timeoutMs), per-attempt timeout 15 s -> 8 s, disconnected\n  events carry `final` (resolved vs between-retries), final\n\u2026"
+  "versionCode": 9,
+  "versionName": "0.3.4",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.3.4/NACL-Magnum-Opus.apk",
+  "sha256": "1b3b01541ad4fc30cd50e39c8a843d30b0e9303841623bfe742a3b0a897a7f7c",
+  "notes": "- Why: Dan's 0.3.3 bundle. Connect+discover worked first time\n  (connected ~0.8 s, 9 services), but snippets never disconnect,\n  so every subsequent connect() to the same still-connected\n  device failed immediately with a bare \"NaclResult -8\" and\n  Battery/Notify snippets all died on it.\n- Connect idempotent: already-connected MAC returns success and\n  emits a connected event marked reused; connecting MAC joins\n  the in-flight attempt. Disconnect snippet added to map.\n- Errors plain language: engine maps every NaclResult to words\n  (\"busy (operation already in progress)\"), never bare codes.\n  Regression test asserts no \"NaclResult\" reaches the user.\n- Op retries silent until final failure (error event only when\n  resolved), pending retry cancelled on disconnect, queue pump\n  refuses when disconnected/cancelled \u2014 no retry spam after a\n  script ends.\n- RSSI >= 0 (incl. Android 127 sentinel) normalized to -127 in\n  scan events, seen-devices, and the native ingest sink.\n- versionCode 9."
 }
