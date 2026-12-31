@@ -1,8 +1,8 @@
 {
   "app": "chemoezspot",
-  "versionCode": 8,
-  "versionName": "1.7",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v1.7/ChemoEZSpot.apk",
-  "sha256": "d4c3e28643ba12bbb495174a8aa72779cf4ba3f8d085e65d290b9c6013d119e9",
-  "notes": "v1.7: Tier 1 access map, fingerprint card, compare, probe history, JSON export"
+  "versionCode": 9,
+  "versionName": "1.8",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v1.8/ChemoEZSpot.apk",
+  "sha256": "6fcf21d27de1bbe24eeb6a09fa068bbd35744562ad9270b7f7ef88daaef45bc7",
+  "notes": "v1.8 (vc9): multi-connection workspace \u2014 docked windows, per-device panes, connect from any row"
 }
