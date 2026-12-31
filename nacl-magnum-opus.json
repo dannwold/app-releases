@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 33,
-  "versionName": "0.17.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.17.0/NACL-Magnum-Opus.apk",
-  "sha256": "f2bae7b6ea178466b8a6bd16ea2a80b18daf0fe3678951a0dec2c8c4bb55dc2e",
-  "notes": "- Why: Dan chose IPC next after the core libraries \u2014\n  the nervous system/keystone: plug-in hosting surface,\n  app-to-app capability broker seam, own-broker\n  groundwork. Fills original registry slot id 5, the\n  last roadmap slot; every registry slot now names a\n  real .so.\n- **IPC library** (`libnacl_ipc.so`, slot 5, 33 ops):\n  state/identity (uid/pid/process/signing digests/\n  calling uid), broker, capabilityCheck, plug-in\n  registry as data (pluginRegister/List/Revoke,\n  validated descriptors), peerAuth (same-signature /\n  registered / unknown), permissionCheck,\n  intentResolve/intentSend, broadcastListen/Unlisten/\n  Send (explicit RECEIVER_EXPORTED/NOT_EXPORTED,\n  protected broadcasts listen-only), serviceBind/\n  Unbind/Call/Host (own Messenger echo service +\n  manual Binder broker `com.dannwold.nacl.IIpcBroker`\n  ping/echo/capabilities, calling-UID peer auth per\n  transaction, signature-permission guard),\n  providerQuery/Call/Write + own provider\n\u2026"
+  "versionCode": 34,
+  "versionName": "0.18.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.18.0/NACL-Magnum-Opus.apk",
+  "sha256": "14c93274de8cd1b9d9a968ac6d153f69227aca6c22748ff99a235771620686a2",
+  "notes": "- Why: Dan chose USB next after IPC. Local host/accessory\n  surface first; USB radio/OTG external hardware stays\n  future per Dan's doctrine.\n- **USB library** (`libnacl_usb.so`, registry id 14\n  appended, 27 ops): state, devices/device descriptor\n  trees (configurations/interfaces/endpoints), accessories,\n  permission/requestPermission (explicit mutable\n  PendingIntent, receiver not exported), open/close,\n  claim/release, setConfiguration/setInterface,\n  controlTransfer, bulkTransfer, requestQueue/requestCancel\n  (async bulk+interrupt via UsbRequest), rawDescriptors,\n  serial (permission-guarded, never logged),\n  fileDescriptor, accessoryOpen/Read/Write/Close,\n  serialConfig (CDC-ACM SET_LINE_CODING +\n  SET_CONTROL_LINE_STATE groundwork), watch/unwatch\n  (detach/permission), restricted walls. Coverage:\n  docs/modules/usb.md; hidden surface:\n  docs/research/usb-hidden-surface.md; map in-app.\n- **Safety**: enumeration free; OUT transfers, force-claim,\n\u2026"
 }
