@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 16,
-  "versionName": "0.5.1",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.5.1/NACL-Magnum-Opus.apk",
-  "sha256": "1d4c69e3df416b52e53f1873b4c8564e7bb9fe590bc49f4a21ea98c74a78abb8",
-  "notes": "- Why: Dan's 0.5.0 bundle. Ringer advertise false-FAILed\n  round 1; subscribe produced double error events;\n  runtime permissions showed denied at first launch after\n  the update. Disconnect 3/3 and honest subscribe FAIL\n  confirmed working; shell module loaded, untested until\n  Dan runs the Shell map / Shizuku setup.\n- Ringer advertise wait is type-filtered (onlyTypes:\n  advertising/error): a stale final disconnected event\n  from the previous op landing after clearEvents no\n  longer throws into the advertise wait. All three ringer\n  copies identical, node syntax-checked.\n- Unsubscribe of a characteristic absent from the\n  discovered table is already-done success (reused:true),\n  same contract as absent-session teardown: enable errors\n  not-found once, finally-cleanup stays quiet. Policy\n  BleQueuePolicy.unsubscribeAlreadyDone + regression test.\n- Permissions: verified manifest \u2014 0.5.0 removed/renamed\n  no runtime permission (only Shizuku provider, queries\n\u2026"
+  "versionCode": 17,
+  "versionName": "0.5.2",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.5.2/NACL-Magnum-Opus.apk",
+  "sha256": "71663da7d20b7972c38557fd7e21426c76624bc25b9103be14cf84e7205aa47c",
+  "notes": "- Why: Dan found the Shell map button invisible in\n  portrait \u2014 the bottom button row (Debug log / Version\n  ingredients / Bluetooth map / Wi-Fi map / Shell map /\n  Check for updates) overflowed the narrow width and only\n  appeared in landscape. Same overflow risk in every\n  example-chip row.\n- All chip/button rows in the console and debug screens\n  are FlowRow now: they wrap to the next line at narrow\n  width instead of running off-screen. Every map is\n  reachable in portrait; no horizontal scrolling needed\n  to discover a button.\n- Shell 2000 field-proven on Dan's SM-S721U: status uid\n  2000 granted, dumpsys_wifi exit 0. Docs updated.\n- versionCode 17."
 }
