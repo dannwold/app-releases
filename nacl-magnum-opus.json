@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 26,
-  "versionName": "0.12.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.12.0/NACL-Magnum-Opus.apk",
-  "sha256": "2fc597c9dc864d510f301209e0346a2eae5dbbe59f13c39af9dfadade8355001",
-  "notes": "- Why: Dan \u2014 Run everything + maps are good; after\n  run-all show FAILS + RESTRICTED with reasons and\n  re-run options; real-life interactive testers for\n  every category (\"app prompts please do this/that\n  and confirms it responds\").\n- **Problems board** under Run everything: latest\n  FAIL/FLAKY/RESTRICTED per library with plain\n  reason, per-item Re-run (coverage snippet, test-all\n  fallback), Guided button where a manual route\n  exists. Refreshes after runs, persists restarts.\n- **Real-life testers** (one tap, prompt-and-confirm,\n  honest PASS/FAIL/SKIPPED): Where am I (fix/place/\n  altitude/GNSS/live updates), Walk test (distance +\n  speed), Pick a BLE device (scan list \u2192 full suite\n  on your pick), Sensors prompts (cover light, wave\n  proximity, tilt, walk steps), NFC tag tester\n  (hold-tag rounds, per-tech info, NDEF, different\n  tag types), Wi-Fi prompts (toggle watch),\n  Telephony airplane toggle watch, Shell check.\n  Scripts in RealLife.kt, mirrored examples/*.js,\n\u2026"
+  "versionCode": 27,
+  "versionName": "0.12.1",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.12.1/NACL-Magnum-Opus.apk",
+  "sha256": "6c5960fd685b4e5e3b6d8c2b9aec8cfaad6cea6471d99d191787a9e12d5d508d",
+  "notes": "- Why: Dan's bundle was the first clean sweep (133 PASS\n  0 FAIL) and he still caught three bugs live.\n- **Guided wallet_role flash FIXED**: role-request intent\n  auto-dismisses when the caller is not a qualified\n  wallet candidate; NACL's category-other HCE never\n  qualifies. Open now goes to NFC payment settings\n  (fallback NFC settings, then Settings \u2014 first screen\n  that resolves, named as `screen` in the result),\n  instruction states NACL will not be listed, verify\n  still reports `roleHeld` honestly.\n- **Concurrent eval stack-overflow FIXED**: tapping a\n  script mid run-everything interleaved two evals into\n  one QuickJS runtime (\"Maximum call stack size\n  exceeded\", sensors test-all). Bridge eval serialised\n  on a reentrant lock (console / run-everything / RAD\n  panel all queue); UI taps during a run queue visibly\n  with a waiting count and drain in order.\n- **Where-am-I tester FIXED**: read `fix.latitude` off\n  `current()`'s `{location:{...}}` wrapper, so a 3 m\n\u2026"
 }
