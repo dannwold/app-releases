@@ -1,0 +1,8 @@
+{
+  "app": "nacl-magnum-opus",
+  "versionCode": 3,
+  "versionName": "0.2.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.2.0/NACL-Magnum-Opus.apk",
+  "sha256": "b261103eac1aabf16dec70d7d167ba082456f162628ece898a82b59ba58f4a5e",
+  "notes": "- 2026-12-31: Dan added the RELEASES_TOKEN secret (publish was\n  skipped on the green signed run 52905508255 for its absence);\n  this push re-triggers signed build + publish to app-releases.\n- Retry after Dan corrected the RELEASE_KEY_PASSWORD secret (first\n  attempt failed at packageRelease: key decryption error). This push\n  re-triggers the first release-signed build and publish to\n  dannwold/app-releases.\n- Dan added the release-signing + publish secrets; this push triggers\n  the first release-signed build and publish to dannwold/app-releases.\n  Version stays 0.2.0 (versionCode 3): first signed install is manual\n  (uninstall debug-signed build first), in-app updates take over after."
+}
