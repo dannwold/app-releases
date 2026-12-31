@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 5,
-  "versionName": "0.3.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.3.0/NACL-Magnum-Opus.apk",
-  "sha256": "93c207838718f66069b680936a41c924b930793c006c3014577d49949ab9a132",
-  "notes": "- Dan's direction: \"the point of NACL was to be able to call via C\n  every function accessible to a normal user. Every single thing.\n  Per library... getting rid of GATT errors, especially the\n  dreaded Android GATT error disconnect.\" Bluetooth is now that\n  library; Wi-Fi is next in the same pattern.\n- Complete BLE surface, C API + script bindings: adapter state/\n  capabilities, request-enable, bonded/known devices, filtered\n  async scan (full advert events: service UUIDs, manufacturer\n  data, raw hex) + blocking scan kept, classic discovery,\n  discoverable request, connect/disconnect (API 37 settings\n  overload, legacy below), GATT discover + full table query,\n  read/write (with/without response, hex payloads), descriptor\n  read/write, notify/indicate subscribe (CCCD auto), MTU, PHY\n  read/set, connection priority, connected RSSI, bonding +\n  bond state, BLE advertising. Coverage map mapping every Android\n  public API to its NACL op, with honest platform limits\n\u2026"
+  "versionCode": 6,
+  "versionName": "0.3.1",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.3.1/NACL-Magnum-Opus.apk",
+  "sha256": "e675bf2811c3562ceb8e572c34e09011993306155f7837b52191a77b9f3e4b9c",
+  "notes": "- In-app Bluetooth function map (Dan: do it all): tappable\n  coverage checklist \u2014 every Bluetooth function done / restricted\n  / pending with counts \u2014 each row expands to detail plus a saved\n  script snippet, Run in one tap or Load to edit. Snippets cover\n  adapter, scan (blocking+async), classic, connect, discover,\n  read/write, descriptors, notify, MTU/PHY/priority/RSSI, bond,\n  advertise. Template for every future library.\n- docs/ROADMAP.md rewritten: full library order with rationale \u2014\n  Bluetooth (done) -> Wi-Fi -> sensors -> location -> system/\n  power -> storage -> NFC -> camera -> audio -> telephony ->\n  USB local -> IPC/broker -> plug-in packaging. Coverage-table\n  method per library; local functions first; USB/OTG external\n  radios explicitly future, not near-term.\n- versionCode 6."
 }
