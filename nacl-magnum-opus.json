@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 15,
-  "versionName": "0.5.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.5.0/NACL-Magnum-Opus.apk",
-  "sha256": "4f090087b344e33b8bf1819b999ff7244ed66fb0a99af94db9fd49025cecc925",
-  "notes": "- Why: Dan \u2014 \"Plug shizuku and layer we replace it\", then\n  \"Code it up\": all elevation-gated functionality Shell 2000\n  unlocks across existing libraries, not just transport.\n  Shell UID 2000 is the ceiling, never root.\n- New shell module (libnacl_shell.so, registry appended so\n  ids never move): nacl.shell.status/requestPermission/\n  commands/exec + own event queue. 27 named allowlisted\n  commands with typed arguments \u2014 Bluetooth silent on/off,\n  wait-state, HCI snoop toggle, dumpsys; Wi-Fi silent\n  on/off, status, saved-network list/join/save/forget,\n  shell scan + results, scan-always-available, hotspot\n  config/start/stop, dumpsys; system settings get/put,\n  appops get/set, package list, logcat tail, input\n  tap/swipe/keyevent/text, screencap. No arbitrary shell\n  op exists at any layer.\n- Triple validation: native builds exact argv from typed\n  args, host re-validates, privileged ShellUserService\n  re-validates (ShellPolicy) before argv-only exec. Output\n\u2026"
+  "versionCode": 16,
+  "versionName": "0.5.1",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.5.1/NACL-Magnum-Opus.apk",
+  "sha256": "1d4c69e3df416b52e53f1873b4c8564e7bb9fe590bc49f4a21ea98c74a78abb8",
+  "notes": "- Why: Dan's 0.5.0 bundle. Ringer advertise false-FAILed\n  round 1; subscribe produced double error events;\n  runtime permissions showed denied at first launch after\n  the update. Disconnect 3/3 and honest subscribe FAIL\n  confirmed working; shell module loaded, untested until\n  Dan runs the Shell map / Shizuku setup.\n- Ringer advertise wait is type-filtered (onlyTypes:\n  advertising/error): a stale final disconnected event\n  from the previous op landing after clearEvents no\n  longer throws into the advertise wait. All three ringer\n  copies identical, node syntax-checked.\n- Unsubscribe of a characteristic absent from the\n  discovered table is already-done success (reused:true),\n  same contract as absent-session teardown: enable errors\n  not-found once, finally-cleanup stays quiet. Policy\n  BleQueuePolicy.unsubscribeAlreadyDone + regression test.\n- Permissions: verified manifest \u2014 0.5.0 removed/renamed\n  no runtime permission (only Shizuku provider, queries\n\u2026"
 }
