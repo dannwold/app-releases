@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 22,
-  "versionName": "0.8.1",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.8.1/NACL-Magnum-Opus.apk",
-  "sha256": "a34e4ba5bb6b89201abf9c87831291f24d47f8cc1dec61184c2d2cfd8eeed475",
-  "notes": "- Why: Dan's 0.8.0 Run-everything bundle \u2014 sensors\n  PASS=18 FAIL=3 while manual list() returned 40 sensors.\n- list verdict parsed wrong field: list() returns\n  {count, sensors[]}, test checked .length. Fixed.\n- Proximity (type 8) + significant motion (type 17) are\n  wake-up-only on SM-S721U: getDefaultSensor(type,false)\n  null. Lookup now falls back other wake-up flavour, then\n  enumerated list (defaultSensor + selector resolve).\n- Absent hardware = RESTRICTED verdict, not FAIL/SKIPPED;\n  absence throws are caught by test-all guards.\n- SensorsPolicy.pickCandidateIndex + regression test."
+  "versionCode": 23,
+  "versionName": "0.9.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.9.0/NACL-Magnum-Opus.apk",
+  "sha256": "aa9388b6cdf0adff281f6311fc7ef7227ffc9cfa0c01180044e2ef520514dfef",
+  "notes": "- Why: Dan's agenda \"All\" \u2014 location next per roadmap\n  order. Core phone sense; permission/background limits\n  documented, never bypassed.\n- Complete platform location surface (no Play Services\n  dependency): gps/network/fused (API 31+)/passive\n  providers + properties, best-provider criteria,\n  last-known (named or freshest), one-shot current fix\n  (bounded timeout, cancellation), update streams keyed\n  by id, GNSS status/measurements/NMEA/navigation/\n  antenna + capabilities, proximity-alert geofences,\n  altitude + barometric altitude, distance/bearing/\n  convert math, forward/reverse geocoding, mock check.\n- C API + Kotlin host + JNI + QuickJS nacl.location.*,\n  bounded event queue, function map, test-all body,\n  run-everything integration (sixth library).\n- Restricted labelled: activity-recognition transitions\n  and GMS geofencing/fused extras (Play Services not\n  bundled), background location separate Settings grant\n  never requested silently, coarse = approximate.\n\u2026"
 }
