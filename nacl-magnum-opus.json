@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 25,
-  "versionName": "0.11.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.11.0/NACL-Magnum-Opus.apk",
-  "sha256": "de977551484ecfeca951ec164a14745550bb464a5d0a7ae1f00c706c5ce173c7",
-  "notes": "- **Telephony library** (`libnacl_telephony.so`, registry id 9,\n  `nacl.telephony.*`, 45 ops): subscriptions, defaults, SIM\n  state, operator + MCC/MNC, network/data/call state, service\n  state, signal strength per RAT, display info, cell info\n  (GSM/LTE/NR/WCDMA/TD-SCDMA), own number, identifiers with\n  per-field restricted proof, voicemail, carrier config,\n  carrier privileges, IMS/RCS registration, eSIM state +\n  profile ops, SMS state/divide/send/inbox/receive-watch,\n  dial/call/end-call/emergency, USSD, network scan, callback\n  watch, satellite/NTN state, roles, number utils, ICC\n  channel, restricted probes. Why: next library in the\n  approved order. Safe default: send/call/USSD/eSIM-write/\n  scan/ICC need `{confirm:true}`; test-all keeps them\n  SKIPPED. Call-forwarding USSD codes are refused with a\n  dialer route (Android 17 QPR2 anti-fraud block). IMEI/\n  ICCID/IMSI wall (READ_PRIVILEGED_PHONE_STATE) labelled\n  with proof, never fake data; numbers/bodies never logged.\n\u2026"
+  "versionCode": 26,
+  "versionName": "0.12.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.12.0/NACL-Magnum-Opus.apk",
+  "sha256": "2fc597c9dc864d510f301209e0346a2eae5dbbe59f13c39af9dfadade8355001",
+  "notes": "- Why: Dan \u2014 Run everything + maps are good; after\n  run-all show FAILS + RESTRICTED with reasons and\n  re-run options; real-life interactive testers for\n  every category (\"app prompts please do this/that\n  and confirms it responds\").\n- **Problems board** under Run everything: latest\n  FAIL/FLAKY/RESTRICTED per library with plain\n  reason, per-item Re-run (coverage snippet, test-all\n  fallback), Guided button where a manual route\n  exists. Refreshes after runs, persists restarts.\n- **Real-life testers** (one tap, prompt-and-confirm,\n  honest PASS/FAIL/SKIPPED): Where am I (fix/place/\n  altitude/GNSS/live updates), Walk test (distance +\n  speed), Pick a BLE device (scan list \u2192 full suite\n  on your pick), Sensors prompts (cover light, wave\n  proximity, tilt, walk steps), NFC tag tester\n  (hold-tag rounds, per-tech info, NDEF, different\n  tag types), Wi-Fi prompts (toggle watch),\n  Telephony airplane toggle watch, Shell check.\n  Scripts in RealLife.kt, mirrored examples/*.js,\n\u2026"
 }
