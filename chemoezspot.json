@@ -1,8 +1,8 @@
 {
   "app": "chemoezspot",
-  "versionCode": 7,
-  "versionName": "1.6",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v1.6/ChemoEZSpot.apk",
-  "sha256": "a4c651dc84fc2c4565d3eb3ff014f02436e2eaa955031eb215a8552a76ab4d1e",
-  "notes": "v1.6: in-app UUID lookup (SIG + Nordic registries) + Add to database (imported, provenance-labeled)"
+  "versionCode": 8,
+  "versionName": "1.7",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v1.7/ChemoEZSpot.apk",
+  "sha256": "d4c3e28643ba12bbb495174a8aa72779cf4ba3f8d085e65d290b9c6013d119e9",
+  "notes": "v1.7: Tier 1 access map, fingerprint card, compare, probe history, JSON export"
 }
