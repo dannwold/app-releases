@@ -3,6 +3,6 @@
   "versionCode": 13,
   "versionName": "3.0.0",
   "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v3.0.0/ChemoEZSpot.apk",
-  "sha256": "9594ea1acc03868cd69f69a442a6f1a078dcf5e5927b5ec50b85228bc11dd552",
-  "notes": "3.0: fix fading test expectation (exp curve value)"
+  "sha256": "32d154fc145ca6b2cf837de9f539c3a8ccc9be56dc0990bbcbe104817e2fabad",
+  "notes": "ChemoEZSpot 3.0: lean mission radar/card/dossier, weighted likelihood, GPS trails + OSM map, Bosch LDI decode; lab extracted to BLE Lab"
 }
