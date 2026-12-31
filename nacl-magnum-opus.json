@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 13,
-  "versionName": "0.4.2",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.4.2/NACL-Magnum-Opus.apk",
-  "sha256": "584a7af6ba585cb773ae59ebc7bec126c3d2abb6bb296e54ea6373ea6e206007",
-  "notes": "- Why: Dan asked for \"a script that puts it through the\n  ringer\" and why the console says Running then populates.\n  Answer: eval blocks by design (sequential plug-in model;\n  scan/pump/waitEvent block the script thread, never UI),\n  so the result only existed at the end.\n- Live streaming output: print() / console.log() in scripts\n  emit immediately; async events (except scan adverts)\n  echo as dispatched. Host shows both live in the output\n  pane (bounded) and in the debug bundle (script-out tag).\n  Design documented in docs/PLUGINS.md.\n- Ringer: built-in stress script (console chip + Bluetooth\n  map entry + examples/ringer.js, same text) cycling\n  scan/connect/discover/read/subscribe/advertise/\n  async-scan/disconnect for ROUNDS rounds (editable),\n  per-op timing, pass/fail tally, live print, summary\n  report object. Timeout-resets count as data; teardown\n  idempotent; never wedges.\n- Tests: test_engine print/console regression.\n- versionCode 13."
+  "versionCode": 14,
+  "versionName": "0.4.3",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.4.3/NACL-Magnum-Opus.apk",
+  "sha256": "3e9ea0902f87c617181c360780ba1bd952a26df842592ba27bf13d5a43371c31",
+  "notes": "- Why: Dan's 0.4.2 bundle. Ringer rounds 2\u20133: disconnect\n  FAIL \"not found\" after timeout-reset despite the 0.4.1\n  idempotent-teardown claim; subscribe recorded PASS while\n  actually erroring (pump timer expired, outcome ignored);\n  Bond + read burned the full 60 s after the device refused\n  bonding in ~1 s (bonding -> none); characteristic-not-found\n  reads retried twice deterministically.\n- Teardown race fixed at the root: timeout-reset and final\n  disconnect remove the session (identity-checked) BEFORE\n  emitting the error/final event that wakes the script, so\n  cleanup disconnect/unsubscribe already see it gone and\n  succeed with reused:true. Cancelled sessions accept no\n  new ops. MACs case-normalized at dispatch.\n- Ringer honest: subscribe waits for the subscribed event\n  (error = FAIL), disconnect waits for final disconnected,\n  advertise waits for started, async-scan fails on zero\n  adverts, nonzero GATT status on read/discover/subscribe\n\u2026"
 }
