@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 27,
-  "versionName": "0.12.1",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.12.1/NACL-Magnum-Opus.apk",
-  "sha256": "6c5960fd685b4e5e3b6d8c2b9aec8cfaad6cea6471d99d191787a9e12d5d508d",
-  "notes": "- Why: Dan's bundle was the first clean sweep (133 PASS\n  0 FAIL) and he still caught three bugs live.\n- **Guided wallet_role flash FIXED**: role-request intent\n  auto-dismisses when the caller is not a qualified\n  wallet candidate; NACL's category-other HCE never\n  qualifies. Open now goes to NFC payment settings\n  (fallback NFC settings, then Settings \u2014 first screen\n  that resolves, named as `screen` in the result),\n  instruction states NACL will not be listed, verify\n  still reports `roleHeld` honestly.\n- **Concurrent eval stack-overflow FIXED**: tapping a\n  script mid run-everything interleaved two evals into\n  one QuickJS runtime (\"Maximum call stack size\n  exceeded\", sensors test-all). Bridge eval serialised\n  on a reentrant lock (console / run-everything / RAD\n  panel all queue); UI taps during a run queue visibly\n  with a waiting count and drain in order.\n- **Where-am-I tester FIXED**: read `fix.latitude` off\n  `current()`'s `{location:{...}}` wrapper, so a 3 m\n\u2026"
+  "versionCode": 28,
+  "versionName": "0.12.2",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.12.2/NACL-Magnum-Opus.apk",
+  "sha256": "6182b7d625967fd7d09af4d03931418a180cd3a69476a8cabe440f4a9e3f0277",
+  "notes": "- Why: Dan \u2014 wallet guided STILL didn't open on 0.12.1,\n  and asked \"is it a flag in manifest?\" Yes.\n- **Root cause**: 0.12.1 gated launch on\n  `resolveActivity`, but Android 11+ package visibility\n  returns null for Settings intents not declared in\n  `<queries>`; manifest declared only Shizuku, so every\n  candidate (NFC payment, NFC, Settings) looked missing\n  and open errored without launching anything.\n  `startActivity` itself is not visibility-gated.\n- **Fix**: `<queries>` intents declared for all guided\n  screens; launch never gates on resolve; candidates\n  launch on the main thread in order and must verify\n  our Activity left the foreground and stayed gone\n  ~700 ms (flash-and-dismiss falls through to next\n  screen). Result: `screen`, `foregroundVerified`,\n  `attempts[]` with resolvedTo + outcome per candidate.\n- **Where-am-I GNSS**: GPS-provider updates drive the\n  GNSS phase, status+measurements+NMEA, 8 s, any\n  `gnss_*` event counts (0 events in Dan's 0.12.1\n\u2026"
 }
