@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 30,
-  "versionName": "0.14.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.14.0/NACL-Magnum-Opus.apk",
-  "sha256": "96f8e50cd6d5ee9c2c1231e6ba2bc353b92b59c34808588e7ff596682c7624f6",
-  "notes": "- Why: ROADMAP #9, next after Camera \u2014 every\n  user-accessible audio function via C + `nacl.audio.*`,\n  complete not the easy subset, walls labelled.\n- **Audio library** (`libnacl_audio.so`, id 12, 36 ops):\n  state/devices/communicationDevices + set/clear\n  routing (API 31+), volumes/set/adjust/mute all\n  streams, mode/ringer, focus request/abandon with\n  loss/duck events, properties, spatializer (32+),\n  effectsList + effect (EQ/bass/loudness/reverb on own\n  session; virtualizer deprecated API 35, not shipped),\n  ToneGenerator tone, AudioTrack playTone, playback/\n  stop, AudioRecord recordStart/stop/recordLevel dBFS\n  (+WAV save), MediaRecorder AAC, mic mute, legacy\n  speakerphone/SCO labelled deprecated, device watch,\n  MIDI enumeration, restricted walls. Coverage:\n  docs/modules/audio.md; hidden surface:\n  docs/research/audio-hidden-surface.md; map in-app.\n- **Permissions**: RECORD_AUDIO + MODIFY_AUDIO_SETTINGS\n  declared; RECORD_AUDIO never bulk-asked \u2014 capture\n\u2026"
+  "versionCode": 31,
+  "versionName": "0.15.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.15.0/NACL-Magnum-Opus.apk",
+  "sha256": "90e62e62b7e0fbac9398977c3af7aa0e467743aef55d2f5cf2d453832126288b",
+  "notes": "- Why: ROADMAP #5, next after Audio \u2014 every\n  user-accessible system/settings/power function via\n  C + `nacl.system.*`, complete not the easy subset,\n  walls labelled with routes.\n- **System library** (`libnacl_system.so`, original\n  registry slot id 6, 30 ops): state/deviceInfo/\n  battery/power/display, settingsGet (any key)/\n  settingsList (curated)/settingsPut/canWriteSettings,\n  accessibility, appOps (own uid), packages/\n  packageInfo/ownApp, users, localeTime, storage,\n  memory, cpu, vibrate, torch, clipboardGet/Set,\n  notifications, openSettings, wakeLock, keyguard,\n  watch/unwatch, restricted walls. Coverage:\n  docs/modules/system.md; hidden surface:\n  docs/research/system-hidden-surface.md; map in-app.\n- **Write classification**: System namespace writes\n  need the WRITE_SETTINGS grant (new guided\n  `write_settings` step); Secure/Global refused from\n  app UID with the shell `settings_put` [Shell 2000]\n  route; signature keys walled even for shell. New\n\u2026"
 }
