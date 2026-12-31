@@ -1,0 +1,8 @@
+{
+  "app": "rad",
+  "versionCode": 1,
+  "versionName": "0.1.0",
+  "apkUrl": "https://raw.githubusercontent.com/dannwold/app-releases/main/RAD.apk",
+  "sha256": "f4a54cdca754da7bd2213b95bc1fdd6a96d2954cd1ce2bc3a6d222b7a71f212d",
+  "notes": "RAD 0.1.0 (build 1): standalone live-edit prototype — Edit/Run toggle, drag/properties, portable layout JSON"
+}
