@@ -3,6 +3,6 @@
   "versionCode": 7,
   "versionName": "1.6",
   "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v1.6/ChemoEZSpot.apk",
-  "sha256": "c3496c0bb37904cde0b8ce4344292575877b98731b361137044d6866d6bab766",
-  "notes": "v1.6: seamless auto-probe, streaming export fix, search UUID online"
+  "sha256": "a4c651dc84fc2c4565d3eb3ff014f02436e2eaa955031eb215a8552a76ab4d1e",
+  "notes": "v1.6: in-app UUID lookup (SIG + Nordic registries) + Add to database (imported, provenance-labeled)"
 }
