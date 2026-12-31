@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 28,
-  "versionName": "0.12.2",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.12.2/NACL-Magnum-Opus.apk",
-  "sha256": "6182b7d625967fd7d09af4d03931418a180cd3a69476a8cabe440f4a9e3f0277",
-  "notes": "- Why: Dan \u2014 wallet guided STILL didn't open on 0.12.1,\n  and asked \"is it a flag in manifest?\" Yes.\n- **Root cause**: 0.12.1 gated launch on\n  `resolveActivity`, but Android 11+ package visibility\n  returns null for Settings intents not declared in\n  `<queries>`; manifest declared only Shizuku, so every\n  candidate (NFC payment, NFC, Settings) looked missing\n  and open errored without launching anything.\n  `startActivity` itself is not visibility-gated.\n- **Fix**: `<queries>` intents declared for all guided\n  screens; launch never gates on resolve; candidates\n  launch on the main thread in order and must verify\n  our Activity left the foreground and stayed gone\n  ~700 ms (flash-and-dismiss falls through to next\n  screen). Result: `screen`, `foregroundVerified`,\n  `attempts[]` with resolvedTo + outcome per candidate.\n- **Where-am-I GNSS**: GPS-provider updates drive the\n  GNSS phase, status+measurements+NMEA, 8 s, any\n  `gnss_*` event counts (0 events in Dan's 0.12.1\n\u2026"
+  "versionCode": 29,
+  "versionName": "0.13.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.13.0/NACL-Magnum-Opus.apk",
+  "sha256": "91d43f25a6365a322377744d899c63ace3c8e23229d5ce47125d0357303a621d",
+  "notes": "- Why: camera is next in Dan's library order \u2014 every\n  user-accessible Camera2 function callable via C and\n  `nacl.camera.*` scripts, complete not the easy\n  subset, restricted surface labelled with evidence.\n- **Camera library**: `state/list/characteristics`\n  (no permission, nothing opened), `open/close/\n  configure/preview`, `capture/burst/captureRaw`,\n  `videoStart/videoStop`, `setControls/controls`\n  (manual ISO/exposure/focus), `zoom`, `torch`,\n  `faceDetect`, `extensions/extensionCapture` (OEM),\n  `vendorTags`, `concurrent`, `privacy`,\n  `watch/unwatch` (availability), `lastCapture`,\n  `frameMetadata`, standard `onEvent/pump/waitEvent/\n  events/clearEvents/version`. Coverage:\n  docs/modules/camera.md; hidden surface:\n  docs/research/camera-hidden-surface.md; function\n  map in-app (CameraCoverage).\n- **Permissions**: `CAMERA` declared and asked by\n  Run everything (camera test-all runs last, after\n  guided); video is silent \u2014 no audio track, no\n\u2026"
 }
