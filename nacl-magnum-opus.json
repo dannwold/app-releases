@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 7,
-  "versionName": "0.3.2",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.3.2/NACL-Magnum-Opus.apk",
-  "sha256": "f72bb99fce6b22810df56fd8591f6c3f9fbc53761d944675be69bfba55e88df7",
-  "notes": "- Why: dogfooding NACL as ChemoEZSpot's BLE library found two\n  gaps a script-only test app never hit. Fixed in NACL itself,\n  not worked around in the app \u2014 that is the point of dogfooding.\n- Scan events now carry `serviceData` (service UUID -> payload\n  hex; Eddystone / Exposure Notification style classification\n  lives there) and `serviceSolicitationUuids` (which GATT\n  services a peripheral solicits; API 29+, present-but-empty\n  below so consumers never branch on absence). Appearance is\n  deliberately not a field: it is derivable from `rawHex`.\n- Kotlin host API: `NaclBridge.execNamed(op, ...)` returns\n  code + json and `NaclBridge.pollEvent(timeoutMs)` returns\n  one event JSON or null on timeout, over new JNI\n  `nativeExecNamed` / `nativePollEvent`. Until now the C API's\n  `nacl_bt_exec_named` / `nacl_bt_poll_event` were reachable\n  only from plug-in script text, so a host app embedding NACL\n  as a library had to eval scripts to scan or connect. Same op\n\u2026"
+  "versionCode": 8,
+  "versionName": "0.3.3",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.3.3/NACL-Magnum-Opus.apk",
+  "sha256": "a9ce4dc2e20e8338f762287fc93b30897bdbbbc042b4fd4a7201b5a122af06a9",
+  "notes": "- Why: Dan's 0.3.1 debug bundle showed two library flaws.\n  (1) Second run of any snippet declaring `const found` died\n  with \"SyntaxError: redeclaration\" \u2014 global-scope eval left\n  const/let in QuickJS's persistent global lexical environment.\n  (2) Connect sat silent: 15 s/attempt timeout x3 retries meant\n  up to ~46 s with no event, snippet waited 10 s, session stuck\n  \"connecting\", cache refresh only after the script gave up.\n- Engine: every eval runs through a compiled\n  `(src) => eval(src)` wrapper, so each script gets its own\n  lexical scope (const/let/var/function per-run, re-runnable\n  indefinitely). Completion value unchanged; `globalThis`\n  globals and `nacl.*` persist; onEvent closures keep their\n  captured environment. Regression test evals the same const\n  snippet three times.\n- Connect: `connecting` event per attempt (attempt, maxAttempts,\n  timeoutMs), per-attempt timeout 15 s -> 8 s, disconnected\n  events carry `final` (resolved vs between-retries), final\n\u2026"
 }
