@@ -1,8 +1,8 @@
 {
   "app": "chemoezspot",
-  "versionCode": 6,
-  "versionName": "1.5",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v1.5/ChemoEZSpot.apk",
-  "sha256": "cbb7ed533ba4168fb1e2d2062f3d173977dd9e6ca1dd7babde12bc2baa00c3c0",
-  "notes": "v1.5 field fixes: battery honesty, no phantom approach, resizable scope, mute, pin, quality/settled/new badges, night dim, what-changed, Version Ingredients history"
+  "versionCode": 7,
+  "versionName": "1.6",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v1.6/ChemoEZSpot.apk",
+  "sha256": "c3496c0bb37904cde0b8ce4344292575877b98731b361137044d6866d6bab766",
+  "notes": "v1.6: seamless auto-probe, streaming export fix, search UUID online"
 }
