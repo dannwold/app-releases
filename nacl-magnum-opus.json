@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 31,
-  "versionName": "0.15.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.15.0/NACL-Magnum-Opus.apk",
-  "sha256": "90e62e62b7e0fbac9398977c3af7aa0e467743aef55d2f5cf2d453832126288b",
-  "notes": "- Why: ROADMAP #5, next after Audio \u2014 every\n  user-accessible system/settings/power function via\n  C + `nacl.system.*`, complete not the easy subset,\n  walls labelled with routes.\n- **System library** (`libnacl_system.so`, original\n  registry slot id 6, 30 ops): state/deviceInfo/\n  battery/power/display, settingsGet (any key)/\n  settingsList (curated)/settingsPut/canWriteSettings,\n  accessibility, appOps (own uid), packages/\n  packageInfo/ownApp, users, localeTime, storage,\n  memory, cpu, vibrate, torch, clipboardGet/Set,\n  notifications, openSettings, wakeLock, keyguard,\n  watch/unwatch, restricted walls. Coverage:\n  docs/modules/system.md; hidden surface:\n  docs/research/system-hidden-surface.md; map in-app.\n- **Write classification**: System namespace writes\n  need the WRITE_SETTINGS grant (new guided\n  `write_settings` step); Secure/Global refused from\n  app UID with the shell `settings_put` [Shell 2000]\n  route; signature keys walled even for shell. New\n\u2026"
+  "versionCode": 32,
+  "versionName": "0.16.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.16.0/NACL-Magnum-Opus.apk",
+  "sha256": "c0a3c68889ac523b1d4f88570d755fd4563a4c84950d3dc01e22baa7fc4f1809",
+  "notes": "- Why: ROADMAP #6, last core library in Dan's order \u2014\n  every user-accessible storage/files function via C +\n  `nacl.storage.*`, complete not the easy subset, walls\n  labelled with routes. Next: USB, own broker, plug-in\n  packaging.\n- **Storage library** (`libnacl_storage.so`, 35 ops):\n  state/volumes/directories, list/stat, read/write\n  text+bytes (capped, truncated flags), mkdir/rename/\n  copy/move/delete, hash (SHA-256 default), zip/unzip\n  (zip-slip guard), mediaQuery/mediaInsert (IS_PENDING\n  + RELATIVE_PATH)/mediaDelete (consent dialog for\n  other apps' media), downloads/downloadEnqueue\n  (DownloadManager), safOpen/safCreate/safTree\n  (picker = consent, `saf_result` event, persistable\n  grants), persistedGrants/releaseGrant, documentInfo,\n  shareFile/openFile (FileProvider), scanMedia, trash\n  (createTrashRequest), watch/unwatch (FileObserver +\n  MediaStore ContentObserver), restricted walls.\n  Coverage: docs/modules/storage.md; hidden surface:\n\u2026"
 }
