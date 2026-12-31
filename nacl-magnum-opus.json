@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 20,
-  "versionName": "0.7.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.7.0/NACL-Magnum-Opus.apk",
-  "sha256": "3527a6f3ffa4ff63f5c659a92a572c6ac343554e6853027ca0e38cceff108f33",
-  "notes": "- Why: Dan's order \u2014 sensors then NFC. Fifth library,\n  same method: every user-accessible Android NFC\n  function via C and scripts, restricted surface\n  labelled with evidence. No NFC slot existed in the\n  registry, so NFC is appended (module id 8); no ids\n  moved. (0.6.1 test-all shipped in between; NFC\n  plugs into it.)\n- New NFC module (libnacl_nfc.so): nacl.nfc.state/\n  requestEnable/readerEnable/readerDisable/\n  foregroundDispatch/tag/tagIgnore/techInfo/connect/\n  close/transceive/ndefRead/ndefWrite/ndefMakeReadOnly/\n  format/ndefBuild/ndefParse/mifareClassic/\n  mifareUltralight/hceState/hceRegisterAids/\n  hceRemoveAids/hceSetPreferred/hceConfigure/\n  omapiReaders/omapiOpen/omapiTransmit/omapiClose/\n  observeMode/discoveryTechnology + own event queue\n  (onEvent/pump/waitEvent/events/clearEvents).\n- Adapter caps: enabled, secure NFC, reader option,\n  observe mode, antenna count/positions (API 34+).\n  Reader mode with flags + presence-check delay +\n\u2026"
+  "versionCode": 21,
+  "versionName": "0.8.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.8.0/NACL-Magnum-Opus.apk",
+  "sha256": "228f7068ec73050e3354cd889b019fde2dbc60e33daefe32c9197936d6c6ca2c",
+  "notes": "- Why: Dan \u2014 \"I want an automated button that\n  systematically goes through does it all enables\n  permissions etc etc\", proper order sequence, GUI\n  declutter: elegant, hero Run everything, maps/output\n  progressive disclosure, portrait-first, \u22643 taps. Also\n  his bundle note: \"must be missing part of the log\".\n- \ud83d\ude80 Run everything hero button (full-width, top of\n  console): 1) requests every runtime permission in one\n  ask (Bluetooth trio, fine location, nearby Wi-Fi,\n  activity recognition, heart rate; normal permissions\n  like NFC never requested; denials recorded, run\n  continues, affected ops verdict RESTRICTED);\n  2) radios \u2014 Bluetooth/Wi-Fi enable via consent if off\n  (polled, bounded), NFC off noted honestly (Settings\n  only, never hijacks the run); 3) shell broker \u2014 if\n  Shizuku running but unauthorised, requestPermission\n  and wait up to 60s for Dan's tap, setup hint logged\n  otherwise; 4) test-all Bluetooth \u2192 Wi-Fi \u2192 Shell \u2192\n  Sensors \u2192 NFC sequentially, safe-default (opt-ins\n\u2026"
 }
