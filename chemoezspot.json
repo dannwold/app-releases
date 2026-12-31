@@ -1,8 +1,8 @@
 {
   "app": "chemoezspot",
-  "versionCode": 9,
-  "versionName": "1.8",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v1.8/ChemoEZSpot.apk",
-  "sha256": "cd278c534ea5ba6f75bebc4ab735b540e170b036bf6ff30a40022767e0a576d8",
-  "notes": "v1.8 sightings-export fixes: phantom scooter, RSSI sentinel, company 0, stale rows, tracker rotation, confidence labels"
+  "versionCode": 10,
+  "versionName": "1.9",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v1.9/ChemoEZSpot.apk",
+  "sha256": "e5fef4b8dbe26b54cb994e7b453fceb32805642f28f12c29759d9aba3002d548",
+  "notes": "v1.9 test fix: real org.json 20261213 for unit tests"
 }
