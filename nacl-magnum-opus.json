@@ -3,6 +3,6 @@
   "versionCode": 4,
   "versionName": "0.2.1",
   "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.2.1/NACL-Magnum-Opus.apk",
-  "sha256": "0cf907a9586142eba816136944da2bafcaedfcf5ab505a285c314b16267f01fa",
+  "sha256": "87db7694f58be93ffd9fb58f5cfd11632f080fa01ced566346b369dfc6923da0",
   "notes": "- In-app Version Ingredients (Dan's ask): every version 0.1.0-0.2.1\n  tappable in the app, what changed and why, current highlighted;\n  structured bundled data in VersionHistory.kt kept in sync with\n  this changelog. Update dialog notes already come from this\n  file's top entry. Version discipline: semver name, versionCode\n  +1 per published build, never reused.\n- Dan's first field debug bundle (signed 0.2.0 on his phone: core\n  0.2.0, QuickJS-NG 0.19.0, bluetooth loaded, script and update\n  check both good) showed a false `module load FAILED: bluetooth\n  (libnacl_bluetooth.so): ` error with an empty dlerror, twice.\n  Root cause: `nacl_core_load_module`'s log branch treated\n  already-loaded success (`newly_loaded == false`) as failure and\n  printed the untouched last_error buffer. Already-loaded is now a\n  silent no-op success as the transition-only logging design\n  intended; real failures log the dlerror captured under the lock\n\u2026"
 }
