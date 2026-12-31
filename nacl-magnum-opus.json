@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 29,
-  "versionName": "0.13.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.13.0/NACL-Magnum-Opus.apk",
-  "sha256": "91d43f25a6365a322377744d899c63ace3c8e23229d5ce47125d0357303a621d",
-  "notes": "- Why: camera is next in Dan's library order \u2014 every\n  user-accessible Camera2 function callable via C and\n  `nacl.camera.*` scripts, complete not the easy\n  subset, restricted surface labelled with evidence.\n- **Camera library**: `state/list/characteristics`\n  (no permission, nothing opened), `open/close/\n  configure/preview`, `capture/burst/captureRaw`,\n  `videoStart/videoStop`, `setControls/controls`\n  (manual ISO/exposure/focus), `zoom`, `torch`,\n  `faceDetect`, `extensions/extensionCapture` (OEM),\n  `vendorTags`, `concurrent`, `privacy`,\n  `watch/unwatch` (availability), `lastCapture`,\n  `frameMetadata`, standard `onEvent/pump/waitEvent/\n  events/clearEvents/version`. Coverage:\n  docs/modules/camera.md; hidden surface:\n  docs/research/camera-hidden-surface.md; function\n  map in-app (CameraCoverage).\n- **Permissions**: `CAMERA` declared and asked by\n  Run everything (camera test-all runs last, after\n  guided); video is silent \u2014 no audio track, no\n\u2026"
+  "versionCode": 30,
+  "versionName": "0.14.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.14.0/NACL-Magnum-Opus.apk",
+  "sha256": "96f8e50cd6d5ee9c2c1231e6ba2bc353b92b59c34808588e7ff596682c7624f6",
+  "notes": "- Why: ROADMAP #9, next after Camera \u2014 every\n  user-accessible audio function via C + `nacl.audio.*`,\n  complete not the easy subset, walls labelled.\n- **Audio library** (`libnacl_audio.so`, id 12, 36 ops):\n  state/devices/communicationDevices + set/clear\n  routing (API 31+), volumes/set/adjust/mute all\n  streams, mode/ringer, focus request/abandon with\n  loss/duck events, properties, spatializer (32+),\n  effectsList + effect (EQ/bass/loudness/reverb on own\n  session; virtualizer deprecated API 35, not shipped),\n  ToneGenerator tone, AudioTrack playTone, playback/\n  stop, AudioRecord recordStart/stop/recordLevel dBFS\n  (+WAV save), MediaRecorder AAC, mic mute, legacy\n  speakerphone/SCO labelled deprecated, device watch,\n  MIDI enumeration, restricted walls. Coverage:\n  docs/modules/audio.md; hidden surface:\n  docs/research/audio-hidden-surface.md; map in-app.\n- **Permissions**: RECORD_AUDIO + MODIFY_AUDIO_SETTINGS\n  declared; RECORD_AUDIO never bulk-asked \u2014 capture\n\u2026"
 }
