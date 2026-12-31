@@ -3,6 +3,6 @@
   "versionCode": 11,
   "versionName": "2.0",
   "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v2.0/ChemoEZSpot.apk",
-  "sha256": "434d83b51c2d9890e8585a840cd4db6568e4ff685aa94ebb3724760b3f01ab64",
-  "notes": "ChemoEZSpot 2.0: fix name-veto test (same MAC shortcut)"
+  "sha256": "fe3964dadd1738062c8fe09ae96f38734e348ffd78e4b25adcdc3dcabb1fe9d6",
+  "notes": "ChemoEZSpot 2.0 (build 11): rotating-MAC clustering, cluster-aware home baseline, UUID lookup that shows its work"
 }
