@@ -1,8 +1,8 @@
 {
   "app": "chemoezspot",
-  "versionCode": 10,
-  "versionName": "1.9",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v1.9/ChemoEZSpot.apk",
-  "sha256": "e5fef4b8dbe26b54cb994e7b453fceb32805642f28f12c29759d9aba3002d548",
-  "notes": "v1.9 test fix: real org.json 20261213 for unit tests"
+  "versionCode": 11,
+  "versionName": "2.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v2.0/ChemoEZSpot.apk",
+  "sha256": "434d83b51c2d9890e8585a840cd4db6568e4ff685aa94ebb3724760b3f01ab64",
+  "notes": "ChemoEZSpot 2.0: fix name-veto test (same MAC shortcut)"
 }
