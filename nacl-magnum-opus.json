@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 21,
-  "versionName": "0.8.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.8.0/NACL-Magnum-Opus.apk",
-  "sha256": "228f7068ec73050e3354cd889b019fde2dbc60e33daefe32c9197936d6c6ca2c",
-  "notes": "- Why: Dan \u2014 \"I want an automated button that\n  systematically goes through does it all enables\n  permissions etc etc\", proper order sequence, GUI\n  declutter: elegant, hero Run everything, maps/output\n  progressive disclosure, portrait-first, \u22643 taps. Also\n  his bundle note: \"must be missing part of the log\".\n- \ud83d\ude80 Run everything hero button (full-width, top of\n  console): 1) requests every runtime permission in one\n  ask (Bluetooth trio, fine location, nearby Wi-Fi,\n  activity recognition, heart rate; normal permissions\n  like NFC never requested; denials recorded, run\n  continues, affected ops verdict RESTRICTED);\n  2) radios \u2014 Bluetooth/Wi-Fi enable via consent if off\n  (polled, bounded), NFC off noted honestly (Settings\n  only, never hijacks the run); 3) shell broker \u2014 if\n  Shizuku running but unauthorised, requestPermission\n  and wait up to 60s for Dan's tap, setup hint logged\n  otherwise; 4) test-all Bluetooth \u2192 Wi-Fi \u2192 Shell \u2192\n  Sensors \u2192 NFC sequentially, safe-default (opt-ins\n\u2026"
+  "versionCode": 22,
+  "versionName": "0.8.1",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.8.1/NACL-Magnum-Opus.apk",
+  "sha256": "a34e4ba5bb6b89201abf9c87831291f24d47f8cc1dec61184c2d2cfd8eeed475",
+  "notes": "- Why: Dan's 0.8.0 Run-everything bundle \u2014 sensors\n  PASS=18 FAIL=3 while manual list() returned 40 sensors.\n- list verdict parsed wrong field: list() returns\n  {count, sensors[]}, test checked .length. Fixed.\n- Proximity (type 8) + significant motion (type 17) are\n  wake-up-only on SM-S721U: getDefaultSensor(type,false)\n  null. Lookup now falls back other wake-up flavour, then\n  enumerated list (defaultSensor + selector resolve).\n- Absent hardware = RESTRICTED verdict, not FAIL/SKIPPED;\n  absence throws are caught by test-all guards.\n- SensorsPolicy.pickCandidateIndex + regression test."
 }
