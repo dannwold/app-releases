@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 23,
-  "versionName": "0.9.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.9.0/NACL-Magnum-Opus.apk",
-  "sha256": "aa9388b6cdf0adff281f6311fc7ef7227ffc9cfa0c01180044e2ef520514dfef",
-  "notes": "- Why: Dan's agenda \"All\" \u2014 location next per roadmap\n  order. Core phone sense; permission/background limits\n  documented, never bypassed.\n- Complete platform location surface (no Play Services\n  dependency): gps/network/fused (API 31+)/passive\n  providers + properties, best-provider criteria,\n  last-known (named or freshest), one-shot current fix\n  (bounded timeout, cancellation), update streams keyed\n  by id, GNSS status/measurements/NMEA/navigation/\n  antenna + capabilities, proximity-alert geofences,\n  altitude + barometric altitude, distance/bearing/\n  convert math, forward/reverse geocoding, mock check.\n- C API + Kotlin host + JNI + QuickJS nacl.location.*,\n  bounded event queue, function map, test-all body,\n  run-everything integration (sixth library).\n- Restricted labelled: activity-recognition transitions\n  and GMS geofencing/fused extras (Play Services not\n  bundled), background location separate Settings grant\n  never requested silently, coarse = approximate.\n\u2026"
+  "versionCode": 24,
+  "versionName": "0.10.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.10.0/NACL-Magnum-Opus.apk",
+  "sha256": "d79279cf78a9be62de6674d38155e83af017f001c6b086a0f8422c4db8bad4a8",
+  "notes": "- Why: Dan \u2014 every RESTRICTED verdict researched and\n  fixed unless truly blocked. Full audit with proof:\n  docs/research/restricted-audit.md.\n- Wi-Fi scan busy wedge FIXED: oversized scan_results\n  event (>16 KiB at 39 APs) was rejected before clearing\n  the scanning state, so every later scan failed BUSY.\n  Ingest clears first + summarises, host emits count-only\n  when full list won't fit, stale scan state resets,\n  engine scan() joins an in-flight scan.\n- NFC foreground FAILs FIXED: bridge is now an\n  application singleton (Activity recreation mid-run left\n  scripts on a bridge with no Activity); Activity-bound\n  NFC ops wait up to 5s for re-attach.\n- Observe mode FIXED ordering: sets HCE preferred first,\n  then observe mode (platform rule), instead of refusing.\n- Sampling >200 Hz FIXED: HIGH_SAMPLING_RATE_SENSORS\n  declared (normal level); test-all measures real rate.\n- Shell allowlist 27 -> 33: nfc_set_enabled (cmd nfc\n  enable-nfc/disable-nfc, AOSP non-privileged \u2014 silent\n\u2026"
 }
