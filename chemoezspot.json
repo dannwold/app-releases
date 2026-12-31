@@ -3,6 +3,6 @@
   "versionCode": 9,
   "versionName": "1.8",
   "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoezspot-v1.8/ChemoEZSpot.apk",
-  "sha256": "6fcf21d27de1bbe24eeb6a09fa068bbd35744562ad9270b7f7ef88daaef45bc7",
-  "notes": "v1.8 (vc9): multi-connection workspace \u2014 docked windows, per-device panes, connect from any row"
+  "sha256": "cd278c534ea5ba6f75bebc4ab735b540e170b036bf6ff30a40022767e0a576d8",
+  "notes": "v1.8 sightings-export fixes: phantom scooter, RSSI sentinel, company 0, stale rows, tracker rotation, confidence labels"
 }
