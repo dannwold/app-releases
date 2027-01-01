@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 34,
-  "versionName": "0.18.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.18.0/NACL-Magnum-Opus.apk",
-  "sha256": "14c93274de8cd1b9d9a968ac6d153f69227aca6c22748ff99a235771620686a2",
-  "notes": "- Why: Dan chose USB next after IPC. Local host/accessory\n  surface first; USB radio/OTG external hardware stays\n  future per Dan's doctrine.\n- **USB library** (`libnacl_usb.so`, registry id 14\n  appended, 27 ops): state, devices/device descriptor\n  trees (configurations/interfaces/endpoints), accessories,\n  permission/requestPermission (explicit mutable\n  PendingIntent, receiver not exported), open/close,\n  claim/release, setConfiguration/setInterface,\n  controlTransfer, bulkTransfer, requestQueue/requestCancel\n  (async bulk+interrupt via UsbRequest), rawDescriptors,\n  serial (permission-guarded, never logged),\n  fileDescriptor, accessoryOpen/Read/Write/Close,\n  serialConfig (CDC-ACM SET_LINE_CODING +\n  SET_CONTROL_LINE_STATE groundwork), watch/unwatch\n  (detach/permission), restricted walls. Coverage:\n  docs/modules/usb.md; hidden surface:\n  docs/research/usb-hidden-surface.md; map in-app.\n- **Safety**: enumeration free; OUT transfers, force-claim,\n\u2026"
+  "versionCode": 35,
+  "versionName": "0.19.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.19.0/NACL-Magnum-Opus.apk",
+  "sha256": "0d23fcda1611d0131daa4d458056f7055fc8924ed787b5128c711c306237a6fb",
+  "notes": "- Why: hidden-surface research\n  (docs/research/bluetooth-hidden-surface.md \u00a72.1/2.2/7)\n  found `BluetoothDevice.removeBond()` and\n  `BluetoothGatt.refresh()` list membership UNKNOWN on\n  API 37 with conflicting reports. Verdict: both sound\n  only best-effort, user-initiated, feature-detected,\n  honest fallback \u2014 probe first, on Dan's real device.\n- **Probe** `nacl.bluetooth.hiddenProbe()` (C op 27\n  appended + QuickJS): reflection LOOKUP ONLY, nothing\n  invoked. removeBond/refresh candidates plus\n  cancelBondProcess/cancelPairingUserInput existence;\n  class, signature, lookup outcome, modifiers,\n  declaring class or throwable class+message, verdict\n  per candidate (reachable_lookup / blocked_lookup /\n  not_found / unknown), build fingerprint,\n  manufacturer/model, SDK, targetSdk, One UI raw\n  property when readable reflection-free. Lookup\n  success does NOT prove invocation succeeds, and\n  not_found can mean hidden from this app/target \u2014\n  stated in output and docs.\n\u2026"
 }
