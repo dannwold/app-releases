@@ -1,8 +1,8 @@
 {
   "app": "chemodpc",
-  "versionCode": 3,
-  "versionName": "0.2.0",
+  "versionCode": 4,
+  "versionName": "0.3.0",
   "apkUrl": "https://raw.githubusercontent.com/dannwold/app-releases/main/ChemoDPC.apk",
-  "sha256": "84056c499ea67bf75e5f4bd57242e3625eb7c37c223de9c6a88b7ed74be1ccd2",
-  "notes": "ChemoDPC 0.2.0: seven preconfigured QR profiles + save your own, GUI declutter (profile -> host -> scan), shield+QR adaptive logo"
+  "sha256": "98763a66df960e16572cf63adc453f84c62ec21972d22e2c261d2c3f16cb095d",
+  "notes": "ChemoDPC 0.3.0: streamlined Host (profile pre-picked, Start hosting -> QR big, tap fullscreen), QR-not-showing fixed, hotspot via NACL AAR hotspotStart, guided hotspot setup + manual fallback"
 }
