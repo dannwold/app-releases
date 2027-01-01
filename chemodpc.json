@@ -1,8 +1,8 @@
 {
   "app": "chemodpc",
-  "versionCode": 4,
-  "versionName": "0.3.0",
+  "versionCode": 5,
+  "versionName": "0.3.1",
   "apkUrl": "https://raw.githubusercontent.com/dannwold/app-releases/main/ChemoDPC.apk",
-  "sha256": "98763a66df960e16572cf63adc453f84c62ec21972d22e2c261d2c3f16cb095d",
-  "notes": "ChemoDPC 0.3.0: streamlined Host (profile pre-picked, Start hosting -> QR big, tap fullscreen), QR-not-showing fixed, hotspot via NACL AAR hotspotStart, guided hotspot setup + manual fallback"
+  "sha256": "17a1d3273a60f75acd6e61886b79e6d31717c1a5beac07acf770ff4688612fab",
+  "notes": "ChemoDPC 0.3.1: NACL AAR removed (Dan: too large for one hotspot call) — direct WifiManager local-only hotspot, R8 minified, 31.1MB -> 2.3MB, one APK every architecture"
 }
