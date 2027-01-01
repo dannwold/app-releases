@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 37,
-  "versionName": "0.21.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.21.0/NACL-Magnum-Opus.apk",
-  "sha256": "9fd96bb3ccafff5f96edb078bce38013d08064a46e1b4de1439d2029700a3034",
-  "notes": "- Why: Dan queued the shared-library extraction so his\n  other apps (ChemoEZSpot, RAD, plug-ins) consume the same\n  NACL build instead of vendoring a copy that drifts. One\n  fix, one version, everywhere; the AAR version always\n  equals the NACL app version.\n- **New Gradle module `:nacl`** (`com.android.library`,\n  AGP 9.5.3, same version catalog; namespace\n  `com.dannwold.nacl.lib`, Kotlin package stays\n  `com.dannwold.nacl` \u2014 no import churn, JNI names\n  unchanged). Moved in: every `*Host`/`*Policy`, NaclBridge,\n  DebugLog, EventCap, CrashCapture, BrokerMain,\n  ShellExecutor, ShellUserService, IpcServices,\n  NfcHceService, the whole `cpp` tree, the AIDL stub, and\n  the HCE AID resource + description strings. The library\n  owns NDK/CMake/AIDL config (NDK 30.0.16248370, CMake\n  4.4.5, STL none, ABIs arm64-v8a/armeabi-v7a/x86_64,\n  compileSdk 37.1, minSdk 26) and declares core-ktx +\n  coroutines, Shizuku api+provider as `api` (the merged\n\u2026"
+  "versionCode": 38,
+  "versionName": "0.21.1",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.21.1/NACL-Magnum-Opus.apk",
+  "sha256": "174d12110203568679b83a13786d24a5cd93673c80f3013c2f05b6acc8acbb28",
+  "notes": "- Why: Dan's 0.21.0 field bundle (241 PASS, 1 FAIL) \u2014 the\n  FAIL was test ordering, and the bundle itself leaked the\n  own-broker token.\n- **Bluetooth test-all**: `refreshCache` now runs right\n  after `read`, before `subscribe`. A subscribe timeout\n  resets the connection (by design), after which\n  refreshCache correctly refuses \"no connected session\" \u2014\n  previously recorded as FAIL. Now: refreshed = PASS\n  (followed by a re-discover so later picks stay valid),\n  unsupported or no-session = RESTRICTED with the reason.\n- **Token redaction**: new `LogRedaction` masks\n  `--token <value>` / `--token=<value>` and JSON\n  `\"token\":\"\u2026\"` shapes. Applied centrally in `DebugLog`\n  (log ring, script history, logcat mirror), so the debug\n  bundle and crash snapshot can no longer carry the\n  broker token from a recorded `nacl.shell.status()`\n  result. The in-app activation command stays complete.\n  Regression tests in `LogRedactionTest`.\n- **Function-map rows** (Dan's Shell-map screenshot):\n\u2026"
 }
