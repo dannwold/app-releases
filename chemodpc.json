@@ -1,8 +1,8 @@
 {
   "app": "chemodpc",
-  "versionCode": 6,
-  "versionName": "0.3.2",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemodpc-v0.3.2/ChemoDPC.apk",
-  "sha256": "b7d940dd9b85dfff2c336a8caf46184c44579b4fb3ac142678009d834bbadd5e",
-  "notes": "Fix assertTrue arg order (JUnit5)"
+  "versionCode": 7,
+  "versionName": "0.3.3",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemodpc-v0.3.3/ChemoDPC.apk",
+  "sha256": "86c18e7259d84794cc22965e918890f6c401abb9f5e1c1f2868695de6394cafb",
+  "notes": "ChemoDPC 0.3.3 fix: restore phase field"
 }
