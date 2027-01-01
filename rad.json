@@ -2,7 +2,7 @@
   "app": "rad",
   "versionCode": 2,
   "versionName": "0.2.0",
-  "apkUrl": "https://raw.githubusercontent.com/dannwold/app-releases/main/RAD.apk",
-  "sha256": "2576f0036ab38895e929e4c1a82695085446e20e91641be15a6e1bdfd26deeea",
-  "notes": "RAD 0.2.0 (build 2): VB6-modern designer — toolbox, resize handles, live properties, installable component packs, undo/layers, insets fix"
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/rad-v0.2.0/RAD.apk",
+  "sha256": "74865d849882e7b34897ababa0bb8d2ea156546fef19178b9af00fd5a93fdf18",
+  "notes": "RAD 0.2.0"
 }
