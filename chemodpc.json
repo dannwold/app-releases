@@ -2,7 +2,7 @@
   "app": "chemodpc",
   "versionCode": 5,
   "versionName": "0.3.1",
-  "apkUrl": "https://raw.githubusercontent.com/dannwold/app-releases/main/ChemoDPC.apk",
-  "sha256": "17a1d3273a60f75acd6e61886b79e6d31717c1a5beac07acf770ff4688612fab",
-  "notes": "ChemoDPC 0.3.1: NACL AAR removed (Dan: too large for one hotspot call) — direct WifiManager local-only hotspot, R8 minified, 31.1MB -> 2.3MB, one APK every architecture"
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemodpc-v0.3.1/ChemoDPC.apk",
+  "sha256": "526e1e4000718b0fc4a771fb1ef167ddc9349aeff9856feb9e197e5e042c38f4",
+  "notes": "ChemoDPC 0.3.1"
 }
