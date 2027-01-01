@@ -1,0 +1,8 @@
+{
+  "app": "chemochat",
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemochat-v1.0.0/ChemoChat.apk",
+  "sha256": "c3b5a6de153e8a38fdda7f303e9514050ed23f29cfab381f2fbed3f56069f7fa",
+  "notes": "ChemoChat 1.0.0"
+}
