@@ -1,0 +1,8 @@
+{
+  "app": "blelab",
+  "versionCode": 2,
+  "versionName": "0.2.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/blelab-v0.2.0/BleLab.apk",
+  "sha256": "fdf36f40ed600017e22f0f3a49d8ab5225693c4f83cf70498198aedd30653f0d",
+  "notes": "BLE Lab 0.2.0"
+}
