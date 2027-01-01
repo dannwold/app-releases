@@ -1,0 +1,8 @@
+{
+  "app": "chemoatlas",
+  "versionCode": 1,
+  "versionName": "0.1.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemoatlas-v0.1.0/ChemoAtlas.apk",
+  "sha256": "b4009001c06e4ed4ac83c80c4b70e7206b27982f986fedc7bc8d4459a63725f2",
+  "notes": "ChemoAtlas 0.1.0"
+}
