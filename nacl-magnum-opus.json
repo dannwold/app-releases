@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 35,
-  "versionName": "0.19.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.19.0/NACL-Magnum-Opus.apk",
-  "sha256": "b1c3311e02d77a57f995d4d4175a5cf4c91492e30955c1e3df6f5e1335da29a3",
-  "notes": "- Why: hidden-surface research\n  (docs/research/bluetooth-hidden-surface.md \u00a72.1/2.2/7)\n  found `BluetoothDevice.removeBond()` and\n  `BluetoothGatt.refresh()` list membership UNKNOWN on\n  API 37 with conflicting reports. Verdict: both sound\n  only best-effort, user-initiated, feature-detected,\n  honest fallback \u2014 probe first, on Dan's real device.\n- **Probe** `nacl.bluetooth.hiddenProbe()` (C op 27\n  appended + QuickJS): reflection LOOKUP ONLY, nothing\n  invoked. removeBond/refresh candidates plus\n  cancelBondProcess/cancelPairingUserInput existence;\n  class, signature, lookup outcome, modifiers,\n  declaring class or throwable class+message, verdict\n  per candidate (reachable_lookup / blocked_lookup /\n  not_found / unknown), build fingerprint,\n  manufacturer/model, SDK, targetSdk, One UI raw\n  property when readable reflection-free. Lookup\n  success does NOT prove invocation succeeds, and\n  not_found can mean hidden from this app/target \u2014\n  stated in output and docs.\n\u2026"
+  "versionCode": 36,
+  "versionName": "0.20.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.20.0/NACL-Magnum-Opus.apk",
+  "sha256": "282d1847b863120d63860b430989130c3f62954092936aa9c01c9653dcc64910",
+  "notes": "- Why: Dan approved NACL's own broker replacing the\n  Shizuku transport behind the same `nacl.shell.*` API \u2014\n  no third-party app in the privilege chain, our\n  permission model, our allowlist enforcement. Design +\n  security + activation:\n  docs/research/shell2000-broker.md (rewritten shipped).\n- **BrokerMain** (`com.dannwold.nacl.BrokerMain`,\n  `@JvmStatic main`): started by the user from an\n  adb/wireless-debugging shell via `app_process` with\n  `CLASSPATH` + `-Djava.class.path` set to base.apk\n  (split-APK safe: activation command selects the\n  base.apk line from `pm path`), `--nice-name=nacl_broker`,\n  `--uid <appUid> --token <hex>`. Runs as shell uid 2000;\n  refuses other uids (root start reported honestly, like\n  Shizuku). Minimal deps for bare app_process: framework\n  `android.net`/`android.os`, `org.json` (bootclasspath;\n  ShellUserService already relied on it privileged-side),\n  pure BrokerPolicy/ShellPolicy/ShellExecutor.\n- **Transport**: length-prefixed UTF-8 JSON frames,\n\u2026"
 }
