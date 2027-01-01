@@ -1,8 +1,8 @@
 {
   "app": "chemodpc",
-  "versionCode": 5,
-  "versionName": "0.3.1",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemodpc-v0.3.1/ChemoDPC.apk",
-  "sha256": "526e1e4000718b0fc4a771fb1ef167ddc9349aeff9856feb9e197e5e042c38f4",
-  "notes": "ChemoDPC 0.3.1"
+  "versionCode": 6,
+  "versionName": "0.3.2",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemodpc-v0.3.2/ChemoDPC.apk",
+  "sha256": "b7d940dd9b85dfff2c336a8caf46184c44579b4fb3ac142678009d834bbadd5e",
+  "notes": "Fix assertTrue arg order (JUnit5)"
 }
