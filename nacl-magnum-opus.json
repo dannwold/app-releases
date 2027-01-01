@@ -1,8 +1,8 @@
 {
   "app": "nacl-magnum-opus",
-  "versionCode": 36,
-  "versionName": "0.20.0",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.20.0/NACL-Magnum-Opus.apk",
-  "sha256": "282d1847b863120d63860b430989130c3f62954092936aa9c01c9653dcc64910",
-  "notes": "- Why: Dan approved NACL's own broker replacing the\n  Shizuku transport behind the same `nacl.shell.*` API \u2014\n  no third-party app in the privilege chain, our\n  permission model, our allowlist enforcement. Design +\n  security + activation:\n  docs/research/shell2000-broker.md (rewritten shipped).\n- **BrokerMain** (`com.dannwold.nacl.BrokerMain`,\n  `@JvmStatic main`): started by the user from an\n  adb/wireless-debugging shell via `app_process` with\n  `CLASSPATH` + `-Djava.class.path` set to base.apk\n  (split-APK safe: activation command selects the\n  base.apk line from `pm path`), `--nice-name=nacl_broker`,\n  `--uid <appUid> --token <hex>`. Runs as shell uid 2000;\n  refuses other uids (root start reported honestly, like\n  Shizuku). Minimal deps for bare app_process: framework\n  `android.net`/`android.os`, `org.json` (bootclasspath;\n  ShellUserService already relied on it privileged-side),\n  pure BrokerPolicy/ShellPolicy/ShellExecutor.\n- **Transport**: length-prefixed UTF-8 JSON frames,\n\u2026"
+  "versionCode": 37,
+  "versionName": "0.21.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.21.0/NACL-Magnum-Opus.apk",
+  "sha256": "9fd96bb3ccafff5f96edb078bce38013d08064a46e1b4de1439d2029700a3034",
+  "notes": "- Why: Dan queued the shared-library extraction so his\n  other apps (ChemoEZSpot, RAD, plug-ins) consume the same\n  NACL build instead of vendoring a copy that drifts. One\n  fix, one version, everywhere; the AAR version always\n  equals the NACL app version.\n- **New Gradle module `:nacl`** (`com.android.library`,\n  AGP 9.5.3, same version catalog; namespace\n  `com.dannwold.nacl.lib`, Kotlin package stays\n  `com.dannwold.nacl` \u2014 no import churn, JNI names\n  unchanged). Moved in: every `*Host`/`*Policy`, NaclBridge,\n  DebugLog, EventCap, CrashCapture, BrokerMain,\n  ShellExecutor, ShellUserService, IpcServices,\n  NfcHceService, the whole `cpp` tree, the AIDL stub, and\n  the HCE AID resource + description strings. The library\n  owns NDK/CMake/AIDL config (NDK 30.0.16248370, CMake\n  4.4.5, STL none, ABIs arm64-v8a/armeabi-v7a/x86_64,\n  compileSdk 37.1, minSdk 26) and declares core-ktx +\n  coroutines, Shizuku api+provider as `api` (the merged\n\u2026"
 }
