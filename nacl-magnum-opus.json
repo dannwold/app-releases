@@ -3,6 +3,6 @@
   "versionCode": 35,
   "versionName": "0.19.0",
   "apkUrl": "https://github.com/dannwold/app-releases/releases/download/nacl-v0.19.0/NACL-Magnum-Opus.apk",
-  "sha256": "0d23fcda1611d0131daa4d458056f7055fc8924ed787b5128c711c306237a6fb",
+  "sha256": "b1c3311e02d77a57f995d4d4175a5cf4c91492e30955c1e3df6f5e1335da29a3",
   "notes": "- Why: hidden-surface research\n  (docs/research/bluetooth-hidden-surface.md \u00a72.1/2.2/7)\n  found `BluetoothDevice.removeBond()` and\n  `BluetoothGatt.refresh()` list membership UNKNOWN on\n  API 37 with conflicting reports. Verdict: both sound\n  only best-effort, user-initiated, feature-detected,\n  honest fallback \u2014 probe first, on Dan's real device.\n- **Probe** `nacl.bluetooth.hiddenProbe()` (C op 27\n  appended + QuickJS): reflection LOOKUP ONLY, nothing\n  invoked. removeBond/refresh candidates plus\n  cancelBondProcess/cancelPairingUserInput existence;\n  class, signature, lookup outcome, modifiers,\n  declaring class or throwable class+message, verdict\n  per candidate (reachable_lookup / blocked_lookup /\n  not_found / unknown), build fingerprint,\n  manufacturer/model, SDK, targetSdk, One UI raw\n  property when readable reflection-free. Lookup\n  success does NOT prove invocation succeeds, and\n  not_found can mean hidden from this app/target \u2014\n  stated in output and docs.\n\u2026"
 }
