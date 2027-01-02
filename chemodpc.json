@@ -1,8 +1,8 @@
 {
   "app": "chemodpc",
-  "versionCode": 9,
-  "versionName": "0.3.5",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemodpc-v0.3.5/ChemoDPC.apk",
-  "sha256": "4b32f47ce63c977a10b3a077d4ccbab286451a0907d9dff89ffda43934cebe5a",
-  "notes": "ChemoDPC 0.3.5 fix: comment terminator in AP-interface doc"
+  "versionCode": 10,
+  "versionName": "0.3.6",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemodpc-v0.3.6/ChemoDPC.apk",
+  "sha256": "705f2b4668d99024b0070e728c8ca2085b00264aeb89541bcf8854f447cc2358",
+  "notes": "ChemoDPC 0.3.6 fix: reflective SoftApConfiguration builder"
 }
