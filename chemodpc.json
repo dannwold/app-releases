@@ -1,8 +1,8 @@
 {
   "app": "chemodpc",
-  "versionCode": 7,
-  "versionName": "0.3.3",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemodpc-v0.3.3/ChemoDPC.apk",
-  "sha256": "86c18e7259d84794cc22965e918890f6c401abb9f5e1c1f2868695de6394cafb",
-  "notes": "ChemoDPC 0.3.3 fix: restore phase field"
+  "versionCode": 8,
+  "versionName": "0.3.4",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemodpc-v0.3.4/ChemoDPC.apk",
+  "sha256": "f1946265614d508f151c2d7a4eb987a51f37f6e7e2fabaceec27b068c8e5037c",
+  "notes": "ChemoDPC 0.3.4 fix: SoftApConfiguration.band not public API, drop it"
 }
