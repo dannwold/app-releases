@@ -1,8 +1,8 @@
 {
   "app": "chemodpc",
-  "versionCode": 10,
-  "versionName": "0.3.6",
-  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemodpc-v0.3.6/ChemoDPC.apk",
-  "sha256": "705f2b4668d99024b0070e728c8ca2085b00264aeb89541bcf8854f447cc2358",
-  "notes": "ChemoDPC 0.3.6 fix: reflective SoftApConfiguration builder"
+  "versionCode": 11,
+  "versionName": "0.4.0",
+  "apkUrl": "https://github.com/dannwold/app-releases/releases/download/chemodpc-v0.4.0/ChemoDPC.apk",
+  "sha256": "96cd04747fe87bd0f41fd94b6fc8c335d71d1980567e976f1e92a0180df1ad83",
+  "notes": "ChemoDPC 0.4.0 (vc11): audit fixes \u2014 ALLOW_OFFLINE default, NOT_QR re-tier, profile-driven provisioning mode, trial testOnly build, baseline compliance, hotspot/HTTP hardening"
 }
